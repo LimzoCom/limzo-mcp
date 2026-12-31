@@ -6,7 +6,9 @@
 
 MCP (Model Context Protocol) server for **[Limzo](https://limzo.com)**, the Telegram anti-spam and moderation bot — read-only public Telegram group statistics: leaderboards, activity trends, member levels, weekly award history, and moderation summaries for any group with a public Limzo stats page.
 
-No API key, no account. Everything served is already public at `limzo.com/s/<slug>` — payloads never include verbatim member messages.
+Admins can also [manage their own groups](#manage-your-own-groups) through the hosted server.
+
+The public stats need no API key and no account. Everything they serve is already public at `limzo.com/s/<slug>` — payloads never include verbatim member messages.
 
 ## Tools
 
@@ -45,6 +47,25 @@ Clients that support remote MCP can connect straight to:
 ```
 https://limzo.com/api/public/mcp
 ```
+
+## Manage your own groups
+
+The npm package reads public stats only. To manage groups you run, add the hosted address as a custom connector in Claude:
+
+```
+https://limzo.com/api/public/mcp
+```
+
+Then ask Claude to list your groups, sign in with Telegram and choose which groups to connect. You can:
+
+- check a group's stats and settings
+- change settings: moderation, welcome message, games and commands
+- mute, ban or remove a member, or delete a message
+- start a game or run a giveaway
+
+It works within your own admin rights in each group, and Limzo never sends your members' messages to the AI app. Free on every plan, within that plan's limits.
+
+Step-by-step guide, including ChatGPT: [limzo.com/help/manage-telegram-group-with-ai](https://limzo.com/help/manage-telegram-group-with-ai/)
 
 ## Example
 
